@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الصدأ والحماية بالتضحية</title>
+<meta name="description" content="الصدأ والحماية بالتضحية: أي معدن بيتأكسد في زوج، وفرق الجهد، ومقدار المعدن اللي بيتاكل من تيار التآكل، وعمر الطلاء.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  select, input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; direction:ltr; text-align:left;
+  }
+  select { font-family:inherit; }
+  input[type=number] { width:110px; }
+  select:focus, input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table.ref { width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.ref td { border-bottom:1px solid var(--line); padding:5px 8px; }
+  table.ref td.n { text-align:left; direction:ltr; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:92px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الصدأ والحماية بالتضحية</span></h1>
+  <p class="sub">المعدن الأكثر سالبية في جهده هو اللي بيتأكسد، فلو حطينا الزنك على الحديد، الزنك هو اللي بيتاكل والحديد بيسلم. والصفحة بتحسب كمان قد إيه معدن بيتاكل في السنة.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>الزوج</strong>
+    <select id="a" aria-label="المعدن الأول"></select>
+    <select id="b" aria-label="المعدن الثاني"></select>
+  </section>
+
+  <section class="card">
+    <h2>١. مين بيتأكسد ومين بيتحمى</h2>
+    <p class="hint">الأكثر سالبية هو الأنود اللي بيتأكسد، وفرق الجهد <span class="ltr">E_cell = E_cathode − E_anode</span>.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">المعدن اللي بيتأكسد</div><div class="v" id="anodeOut">-</div></div>
+      <div class="cell"><div class="k">المعدن المحمي</div><div class="v" id="cathodeOut">-</div></div>
+      <div class="cell"><div class="k">فرق الجهد (V)</div><div class="v" id="emfOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. قد إيه معدن بيتاكل في السنة</h2>
+    <p class="hint">كثافة تيار التآكل بالميكروأمبير على السنتيمتر المربع، تتحول بفاراداي لكتلة ولمقدار سماكة بتضيع في السنة.</p>
+    <div class="row">
+      <span class="field"><label for="dens">كثافة تيار التآكل (µA/cm²)</label><input type="number" id="dens" value="1" step="0.5"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">الكتلة (g/cm² في السنة)</div><div class="v" id="massOut">-</div></div>
+      <div class="cell"><div class="k">السماكة (µm في السنة)</div><div class="v" id="thickOut">-</div></div>
+      <div class="cell"><div class="k">الشحنة في السنة (C)</div><div class="v" id="qOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. عمر الطلاء</h2>
+    <p class="hint">سماكة الطلاء مقسومة على السماكة اللي بتضيع في السنة.</p>
+    <div class="row">
+      <span class="field"><label for="coat">سماكة الطلاء (µm)</label><input type="number" id="coat" value="20" step="5"></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">العمر (سنة)</div><div class="v" id="yearsOut">-</div></div>
+      <div class="cell"><div class="k">العمر (شهر)</div><div class="v" id="monthsOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. جهود الأقطاب القياسية</h2>
+    <p class="hint">بالفولت مقابل قطب الهيدروجين. الأكثر سالبية فوق، وهو اللي بيتأكسد الأول.</p>
+    <table class="ref" id="refTable"></table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (Math.abs(v) < 1e-9) return '0';
+    if (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  var metals = Corrosion.metals().slice().sort(function (x, y) { return x.potential - y.potential; });
+
+  function fill(sel, chosen) {
+    metals.forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m.key; o.textContent = m.nameAr + ' (' + m.symbol + ')';
+      sel.appendChild(o);
+    });
+    sel.value = chosen;
+  }
+  fill($('a'), 'iron'); fill($('b'), 'zinc');
+
+  var table = $('refTable');
+  metals.forEach(function (m) {
+    var tr = document.createElement('tr');
+    var a = document.createElement('td'); a.className = 'n'; a.textContent = m.symbol + '  ' + m.nameAr;
+    var c = document.createElement('td'); c.className = 'n'; c.textContent = m.potential;
+    tr.appendChild(a); tr.appendChild(c); table.appendChild(tr);
+  });
+
+  function runPair() {
+    try {
+      var p = Corrosion.pair($('a').value, $('b').value);
+      $('anodeOut').innerHTML = '<b>' + p.corrodingMetal + '</b>';
+      $('cathodeOut').textContent = p.protectedMetal;
+      $('emfOut').textContent = fmt(p.emf);
+      good('note1', p.corrodingMetal + ' بيتأكسد ويحمي ' + p.protectedMetal + '، وفرق الجهد ' + iso(fmt(p.emf) + ' V') + '.');
+    } catch (e) { bad(['anodeOut', 'cathodeOut', 'emfOut'], 'note1', e); }
+  }
+
+  function runRate() {
+    try {
+      var r = Corrosion.rate($('a').value, Number($('dens').value));
+      $('massOut').innerHTML = '<b>' + fmt(r.massPerCm2PerYearG) + '</b>';
+      $('thickOut').textContent = fmt(r.thicknessPerYearUm);
+      $('qOut').textContent = fmt(r.chargePerYearC);
+      good('note2', r.metal + ' بيخسر ' + iso(fmt(r.thicknessPerYearUm) + ' µm') + ' في السنة بكثافة تيار ' + iso(fmt(Number($('dens').value)) + ' µA/cm²') + '.');
+    } catch (e) { bad(['massOut', 'thickOut', 'qOut'], 'note2', e); }
+  }
+
+  function runLife() {
+    try {
+      var l = Corrosion.coatingLife($('a').value, Number($('dens').value), Number($('coat').value));
+      $('yearsOut').innerHTML = '<b>' + fmt(l.years) + '</b>';
+      $('monthsOut').textContent = fmt(l.months);
+      good('note3', 'طلاء ' + iso(fmt(Number($('coat').value)) + ' µm') + ' بيعيش ' + iso(fmt(l.years) + ' سنة') + ' على المعدن ده بالمعدل ده.');
+    } catch (e) { bad(['yearsOut', 'monthsOut'], 'note3', e); }
+  }
+
+  function all() { runPair(); runRate(); runLife(); }
+  ['a', 'b', 'dens', 'coat'].forEach(function (id) { $(id).addEventListener(id === 'a' || id === 'b' ? 'change' : 'input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
