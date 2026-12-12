@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-rusting-and-sacrificial-protection",
+  "version": "1.0.0",
+  "description": "Rusting and sacrificial protection in Arabic: which metal of a pair corrodes, the cell emf, the metal lost to a corrosion current, and how long a coating lasts",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["chemistry", "rusting", "corrosion", "sacrificial protection", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
